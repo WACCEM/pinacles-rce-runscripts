@@ -1,0 +1,88 @@
+{
+    "damping": {
+        "depth": 10000.0,
+        "timescale": 60.0,
+        "vars": [
+            "w"
+        ]
+    },
+    "fields": {
+        "frequency": 43200,
+        "io_type": "zarr"
+    },
+    "fields2d": {
+        "frequency": 600
+    },
+    "grid": {
+        "l": [
+            600000.0,
+            600000.0,
+            33000.0
+        ],
+        "n": [
+            200,
+            200,
+            165
+        ],
+        "n_halo": [
+            4,
+            4,
+            4
+        ]
+    },
+    "initialization": {
+        "profile_file": "/pscratch/sd/p/paccini/test_runs/profile_100x100_sim_linear.nc",
+        "spunup_init": true
+    },
+    "lbc": {
+        "open_boundary_treatment": "nest",
+        "type": "periodic"
+    },
+    "meta": {
+        "casename": "rce",
+        "output_directory": "/pscratch/sd/p/paccini/test_runs/output_RCE_600x600_3km_init100_2dhighfreq/",
+        "random_seed": 1,
+        "simname": "RCE_600x600_3km"
+    },
+    "microphysics": {
+        "nccnst": 100000000.0,
+        "scheme": "p3"
+    },
+    "momentum_advection": {
+        "type": "weno5_z"
+    },
+    "radiation": {
+        "compute_radiation": true,
+        "input_filepath": "./testbed_inputs/ena_25Jan_inputs.nc",
+        "rrtmg_lib_path": "/global/common/software/m1867/lpaccini/PINACLES/pinacles/externals/rrtmg_wrapper",
+        "type": "rce",
+        "update_frequency": 300.0
+    },
+    "restart": {
+        "infile": "/pscratch/sd/p/paccini/test_runs/output_RCE_600x600_3km_init100_2dhighfreq/RCE_600x600_3km_started_2025_08_13-03_07_07_AM",
+        "restart_from_parent": false,
+        "restart_simulation": "true"
+    },
+    "scalar_advection": {
+        "type": "weno5_z"
+    },
+    "sgs": {
+        "model": "smagorinsky",
+        "smagorinsky": {
+            "cs": 0.17,
+            "prt": 0.3333333333333333
+        }
+    },
+    "stats": {
+        "frequency": 43200,
+        "modules": []
+    },
+    "time": {
+        "cfl": 0.8,
+        "time_max": 9504000
+    },
+    "towers": {
+        "frequency": 1e+300,
+        "location": []
+    }
+}
